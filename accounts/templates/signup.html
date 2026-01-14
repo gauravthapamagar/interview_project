@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up | My App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="bg-gradient-to-tr from-blue-50 to-indigo-100 flex items-center justify-center min-h-screen p-4"
+  >
+    <div
+      class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-md border border-white"
+    >
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-extrabold text-slate-800">Get Started</h2>
+        <p class="text-slate-500 mt-2">Join our community today</p>
+      </div>
+
+      <form method="POST" class="space-y-4">
+        {% csrf_token %}
+        <div
+          class="[&>p]:mb-4 [&>p>label]:block [&>p>label]:text-sm [&>p>label]:font-medium [&>p>label]:text-slate-700 [&>p>input]:w-full [&>p>input]:mt-1 [&>p>input]:p-3 [&>p>input]:border [&>p>input]:border-slate-200 [&>p>input]:rounded-lg"
+        >
+          {{ form.as_p }}
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-slate-900 text-white font-semibold py-3 rounded-xl hover:bg-black transform transition-all active:scale-95 shadow-xl"
+        >
+          Create Account
+        </button>
+      </form>
+
+      <p class="mt-6 text-center text-slate-600">
+        Already have an account?
+        <a
+          href="{% url 'login' %}"
+          class="text-blue-600 font-bold hover:underline"
+          >Log in</a
+        >
+      </p>
+    </div>
+  </body>
+</html>
